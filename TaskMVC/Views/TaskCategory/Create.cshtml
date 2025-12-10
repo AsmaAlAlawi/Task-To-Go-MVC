@@ -1,0 +1,14 @@
+﻿@model TaskCategory
+
+<div class="container">
+    <div asp-validation-summary ="All"></div>
+    <h2>Create new Category</h2>
+        
+    <form method="post" asp-controller="TaskCategory" asp-action="Create"> 
+        <label class="form-label" asp-for="Name">Name</label><br />
+        <input asp-for="Name" /><br />
+
+        <span asp-vaidation-for="Name" class="text-danger"></span><br />
+        <input type="submit" value="Create Category" class="btn btn-primary"/>
+    </form>
+</div>

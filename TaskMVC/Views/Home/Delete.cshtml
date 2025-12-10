@@ -1,0 +1,35 @@
+﻿@model AppTask
+
+<div class="container mt-4">
+    <h2>Delete Task</h2>
+    <form method="post" asp-controller="Home" asp-action="Delete">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DeadTime" class="form-label"></label>
+            <input asp-for="DeadTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DeadTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TaskCategoryId" class="form-label">Category</label>
+            <select asp-for="TaskCategoryId" asp-items="ViewBag.CategoriesList" class="form-select">
+            </select>
+            <span asp-validation-for="TaskCategoryId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Delete Task</button>
+    </form>
+</div>
