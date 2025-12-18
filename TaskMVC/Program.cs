@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TaskMVC.Context;
+using TaskMVC.Models.Authintication;
 
 namespace TaskMVC
 {
@@ -13,6 +16,16 @@ namespace TaskMVC
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<Context.ApplicationDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConn")));
+
+            builder.Services.AddIdentity<AppUser, IdentityRole>(option =>
+            {
+         
+                option.Password.RequiredUniqueChars = 1;
+                option.Password.RequireDigit = true;
+                option.Password.RequireLowercase = true;
+                option.Password.RequireUppercase = true;
+            }
+            ).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 
             var app = builder.Build();
 
